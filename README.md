@@ -141,3 +141,47 @@ Po práci:
 - \[ \] Codespace zastaven
 
 ---
+## 9. Dokumentace C++ kódu
+
+Program v `src/main.cpp` obsahuje jednoduchou funkci pro výpočet faktoriálu a krátký testovací běh.
+
+### Funkce `factorial`
+```cpp
+unsigned long long factorial(unsigned int n) {
+    unsigned long long result = 1;
+    for (unsigned int i = 2; i <= n; ++i) {
+        result *= i;
+    }
+    return result;
+}
+```
+- Vstupní parametr je `unsigned int n`, tedy nezáporné celé číslo.
+- Výsledek je `unsigned long long`, aby se udržely větší hodnoty faktoriálu.
+- Smyčka `for` postupně násobí `result` hodnotami od `2` do `n`.
+- Pro `n = 0` se do smyčky nevstoupí a funkce vrátí `1`, tedy správnou hodnotu `0! = 1`.
+
+### Funkce `main`
+```cpp
+int main() {
+    int testValues[] = {-2, 0, 1, 5};
+    for (int value : testValues) {
+        if (value < 0) {
+            std::cerr << value << ": Negative input not allowed\n";
+            continue;
+        }
+
+        std::cout << value << "! = " << factorial(static_cast<unsigned int>(value)) << '\n';
+    }
+    return 0;
+}
+```
+- Program obsahuje pole testovacích hodnot `-2, 0, 1, 5`.
+- Pro každý prvek pole:
+  - pokud je číslo záporné, program vypíše chybovou hlášku a pokračuje dál,
+  - jinak spočítá faktoríál a vypíše výsledek.
+- Převod `static_cast<unsigned int>(value)` je nutný kvůli typu parametru funkce `factorial`.
+
+### Co program ukazuje
+- jak vypočítat faktoriel cyklem,
+- že `0!` je platná hodnota a rovná se `1`,
+- jak ošetřit záporné vstupy bez výjimek.
